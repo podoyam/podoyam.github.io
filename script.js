@@ -86,7 +86,7 @@ function nfStart() {
 $('ytPlay').onclick = () => {
   $('ytPlay').classList.add('hidden');
   $('adOverlay').classList.remove('hidden');
-  const v = $('adVideo'); v.play().catch(() => {}); // ad.mp4가 없으면 무시하고 이미지 유지
+  const v = $('adVideo'); v.poster = 'images/ad_music.jpg'; v.play().catch(() => {}); // ad.mp4가 없으면 무시하고 이미지 유지
   $('ytCap').textContent = '영상보다 광고가 먼저 나타났습니다.';
   let t = 5, stopped = false;
   const timer = setInterval(() => {
@@ -104,7 +104,7 @@ function ytAfterAd() {
   state.ytPlayed = true;
   $('adOverlay').classList.add('hidden');
   $('adVideo').pause();
-  $('ytPlayer').style.backgroundImage = "url('images/thumb_music.jpg')";
+  $('ytPlayer').style.backgroundImage = "url('images/thumb_fashion.jpg')";
   $('adVideo').classList.add('hidden');
   $('ytPlaying').classList.remove('hidden');
   $('ytBar').style.width = '20%';
