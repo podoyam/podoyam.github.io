@@ -24,7 +24,7 @@ window.addEventListener('scroll', () => {
   document.querySelectorAll('.intro, .scene:not(.locked)').forEach(s => {
     const r = s.getBoundingClientRect();
     if (r.top < mid && r.bottom > mid) {
-      $('progressText').textContent = s.dataset.label;
+      
       const n = parseInt((s.id.match(/\d/) || [0])[0]);
       $('progressFill').style.width = (n / 6 * 100) + '%';
     }
