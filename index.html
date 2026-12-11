@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료는 정말 무료일까? | Netflix vs YouTube</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Roboto:wght@500;700;900&family=Nanum+Pen+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 상단 고정 바 -->
+<header class="topBar">
+  <div class="topLeft"><span class="nfLogo small">NETFLIX</span><span class="vs">vs</span><span class="ytLogo small"><i></i>YouTube</span></div>
+  <div class="topCenter" id="progressText">INTRO</div>
+  <div class="topRight">무료는 정말 무료일까?</div>
+  <div class="progressBar"><div id="progressFill"></div></div>
+</header>
+
+<!-- 지불 미터: 체험하는 동안 내가 '낸 것'이 실시간으로 쌓임 -->
+<aside class="meter hidden" id="meter">
+  <p class="mTitle">내가 지금까지 낸 것</p>
+  <div class="mRow"><span>💳 돈 <small>넷플릭스</small></span><b id="mMoney">0원</b></div>
+  <div class="mRow"><span>⏱ 시간 <small>광고 시청</small></span><b id="mTime">0초</b></div>
+  <div class="mRow"><span>👀 관심 <small>클릭·선택</small></span><b id="mAttn">0회</b></div>
+  <div class="mRow"><span>📊 데이터 <small>남은 기록</small></span><b id="mData">0건</b></div>
+</aside>
+
+<div class="toastBox" id="toastBox"></div>
+
+<!-- ================= INTRO ================= -->
+<section class="intro" id="intro" data-label="INTRO">
+  <div class="introHalf nfBg">
+    <span class="nfLogo big">NETFLIX</span>
+    <p class="introPrice">월 <b>13,500원</b></p>
+    <p class="introSub">돈을 내고 본다</p>
+  </div>
+  <div class="introHalf ytBg">
+    <span class="ytLogo big"><i></i>YouTube</span>
+    <p class="introPrice">월 <b class="red">0원</b></p>
+    <p class="introSub">무료로 본다</p>
+  </div>
+  <div class="introCenter">
+    <h1>무료는 정말 무료일까?</h1>
+    <p>한 달 동안 우리나라 사람들이 유튜브를 보는 시간은 <b>약 1,140억 분</b>.<br>
+       우리는 이 영상을 정말 공짜로 보고 있을까?<br>
+       돈을 내는 넷플릭스와 무료인 유튜브를 <b>양쪽 화면에서 동시에</b> 체험하며 확인해 보세요.</p>
+    <button class="startBtn" id="startBtn">체험 시작하기 ▶</button>
+    <p class="tiny">※ 이 사이트는 수업용 가상 시뮬레이션입니다. 실제 계정 정보를 읽지 않으며, 로고·화면은 교육 목적으로 재현했습니다.</p>
+  </div>
+</section>
+
+<!-- ================= SCENE 01 ================= -->
+<div class="marquee" data-for="scene1"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene1" data-label="01 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">01</p>
+    <h2>우리는 영상을 어떻게 보고 있을까?</h2>
+    <p class="guide">👉 왼쪽에서 넷플릭스 요금제를 고르고, 오른쪽에서 유튜브를 시작해 보세요.</p>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>넷플릭스 13,500원은 매달 '아깝다' 고민하면서, 유튜브 광고 보는 시간은 한 번도 아깝다고 생각해 본 적이 없었다. 여기서 이 작업을 시작했다.</p></div>
+  <div class="split">
+    <!-- NETFLIX -->
+    <div class="screen nf">
+      <div class="nfHeader"><span class="nfLogo">NETFLIX</span><span class="nfStep">1/1단계</span></div>
+      <div id="nfPlanBox">
+        <h3 class="nfTitle">원하는 멤버십을 선택하세요</h3>
+        <div class="plans">
+          <button class="plan" data-plan="광고형 스탠다드" data-price="7000" data-ad="yes"><b>광고형 스탠다드</b><span>7,000원/월</span><em>광고 있음 · 1080p</em></button>
+          <button class="plan" data-plan="스탠다드" data-price="13500" data-ad="no"><b>스탠다드</b><span>13,500원/월</span><em>광고 없음 · 1080p</em></button>
+          <button class="plan" data-plan="프리미엄" data-price="17000" data-ad="no"><b>프리미엄</b><span>17,000원/월</span><em>광고 없음 · 4K</em></button>
+        </div>
+        <button class="nfBtn" id="nfJoin" disabled>멤버십 시작하기</button>
+        <p class="nfNote">결제 수단을 등록해야 시청할 수 있습니다.</p>
+      </div>
+      <div class="nfHome hidden" id="nfHome">
+        <div class="hero" style="background-image:url('images/nf_show1.jpg')">
+          <div class="heroText">
+            <p class="nSeries"><b>N</b> 시리즈</p>
+            <h3>은밀한 감사</h3>
+            <p>비 내리는 도시, 사라진 데이터를 쫓는 한 사람의 이야기.</p>
+            <span class="paid" id="nfPaidTag">결제 완료</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- YOUTUBE -->
+    <div class="screen yt">
+      <div class="ytHeader">
+        <span class="burger">☰</span><span class="ytLogo"><i></i>YouTube<sup>KR</sup></span>
+        <div class="search"><span>검색</span><b>🔍</b></div>
+        <span class="avatar">나</span>
+      </div>
+      <div id="ytStartBox" class="ytStart">
+        <p class="zeroLabel">결제 금액</p>
+        <p class="zero">0원</p>
+        <p class="gray">가입·결제 없이 바로 볼 수 있습니다.</p>
+        <button class="ytBtn" id="ytStart">무료로 시청하기</button>
+      </div>
+      <div class="ytHome hidden" id="ytHome1">
+        <div class="chipsRow"><span class="c on">전체</span><span class="c">음악</span><span class="c">패션</span><span class="c">여행</span><span class="c">게임</span></div>
+        <div class="miniGrid">
+          <img src="images/thumb_music.jpg" alt=""><img src="images/thumb_fashion.jpg" alt="">
+          <img src="images/thumb_travel.jpg" alt=""><img src="images/thumb_game.jpg" alt="">
+        </div>
+        <span class="free">결제 0원</span>
+      </div>
+    </div>
+  </div>
+  <div class="facts reveal">
+    <div class="fact"><p class="num">4,678<small>만 명</small></p><p>2025년 유튜브 월평균 사용자 수<br>(카카오톡에 이어 2위)</p></div>
+    <div class="fact"><p class="num">1,140<small>억 분</small></p><p>한국인의 유튜브 월평균 사용시간<br>앱 중 압도적 1위</p></div>
+    <div class="fact"><p class="num">57<small>억 분</small></p><p>같은 기간 넷플릭스 월평균 사용시간<br>유튜브의 약 1/20</p></div>
+    <p class="src">출처: 와이즈앱·리테일, 2025년 1~11월 한국인 스마트폰 사용자 표본조사 (전자신문, 2025.12.30)</p>
+  </div>
+  <div class="bridge hidden" id="next1"><p>둘 다 영상을 볼 수 있게 됐습니다. 한쪽은 돈을 냈고, 한쪽은 0원입니다.<br><b>그럼 0원인 유튜브는 어떻게 운영될까?</b></p><button class="nextBtn" data-next="2">다음 장면 ↓</button></div>
+</section>
+
+<!-- ================= SCENE 02 ================= -->
+<div class="marquee" data-for="scene2"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene2" data-label="02 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">02</p>
+    <h2>재생 버튼을 누르면 무슨 일이 생길까?</h2>
+    <p class="guide">👉 양쪽 화면의 ▶ 재생 버튼을 눌러 보세요.</p>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>광고 5초를 기다리는 동안 손가락은 이미 '건너뛰기' 위에 있다. 그 5초는 누구한테 팔린 걸까?</p></div>
+  <div class="split">
+    <div class="screen nf">
+      <div class="nfHeader"><span class="nfLogo">NETFLIX</span></div>
+      <div class="player nfPlayer" id="nfPlayer" style="background-image:url('images/nf_show1.jpg')">
+        <button class="playBtn" id="nfPlay">▶</button>
+        <div class="nfAd hidden" id="nfAd">광고 <span id="nfAdSec">5</span>초 · 광고형 멤버십</div>
+        <div class="playing hidden" id="nfPlaying">▶ 은밀한 감사 1화 재생 중</div>
+        <div class="bar"><div id="nfBar"></div></div>
+      </div>
+      <p class="screenCap" id="nfCap">재생 버튼을 눌러 보세요.</p>
+      <div class="flow hidden" id="nfFlow">
+        <div class="node">이용자</div><span>구독료 →</span><div class="node nfNode">넷플릭스</div><span>→ 콘텐츠</span><div class="node">이용자</div>
+      </div>
+    </div>
+    <div class="screen yt">
+      <div class="ytHeader">
+        <span class="burger">☰</span><span class="ytLogo"><i></i>YouTube<sup>KR</sup></span>
+        <div class="search"><span>검색</span><b>🔍</b></div><span class="avatar">나</span>
+      </div>
+      <div class="player ytPlayer" id="ytPlayer">
+        <!-- 광고 영상: images 폴더에 ad.mp4를 넣으면 영상이 재생됨. 없으면 poster 이미지가 보임 -->
+        <video id="adVideo" src="images/ad.mp4" poster="images/ad_music.jpg" muted playsinline></video>
+        <button class="playBtn" id="ytPlay">▶</button>
+        <div class="adOverlay hidden" id="adOverlay">
+          <span class="adBadge">광고 · 1/2</span>
+          <span class="adBrand">사운드온 이어폰 — 오늘의 작업을 더 편하게.</span>
+          <button class="skip" id="skipBtn" disabled><span id="skipTxt">5</span></button>
+        </div>
+        <div class="playing hidden" id="ytPlaying">▶ 본영상 재생 중</div>
+        <div class="midroll hidden" id="midroll"><span class="adBadge">광고 · 건너뛸 수 없음</span><p>잠깐! 영상 중간 광고</p><b id="midSec">5</b></div>
+        <div class="bar yellow"><div id="ytBar"></div></div>
+      </div>
+      <div class="vInfo">
+        <p class="vTitle">가을밤 어쿠스틱 라이브 🎸 | 공부할 때 듣기 좋은 노래</p>
+        <div class="vRow"><span class="chAv">🎵</span><div><b>밤의 기타</b><small>구독자 32.1만명</small></div><button class="subBtn">구독</button><span class="likePill">👍 1.2만 | 👎</span></div>
+      </div>
+      <p class="screenCap" id="ytCap">재생 버튼을 눌러 보세요.</p>
+      <div class="flow hidden" id="ytFlow">
+        <div class="node">광고주</div><span>광고비 →</span><div class="node ytNode">유튜브</div><span>→ 무료 영상</span><div class="node">이용자</div>
+      </div>
+    </div>
+  </div>
+  <div class="facts reveal">
+    <div class="fact"><p class="num">403<small>억 달러</small></p><p>2025년 유튜브 광고 매출<br>(약 58조 원, 1년 전보다 약 12% 증가)</p></div>
+    <div class="fact"><p class="num">600<small>억 달러+</small></p><p>광고와 구독을 합친 유튜브 연 매출<br>(알파벳이 처음 공개)</p></div>
+    <div class="fact"><p class="num">2<small>가지</small></p><p>운영 방식<br>넷플릭스는 <b>이용자의 돈</b>, 유튜브 무료 이용은 <b>광고주의 돈</b></p></div>
+    <p class="src">출처: Alphabet 2025 연간보고서(Form 10-K, 2026.2.5), Alphabet 2025년 4분기 실적 발표, Tubefilter(2026.2.5)</p>
+  </div>
+  <div class="bridge hidden" id="next2"><p>광고주는 왜 유튜브에 돈을 낼까? <b>광고를 '볼 만한 사람'에게 보여줄 수 있기 때문입니다.</b><br>그럼 유튜브는 내가 어떤 사람인지 어떻게 알까?</p><button class="nextBtn" data-next="3">다음 장면 ↓</button></div>
+</section>
+
+<!-- ================= SCENE 03 ================= -->
+<div class="marquee" data-for="scene3"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene3" data-label="03 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">03</p>
+    <h2>영상을 볼 때 어떤 정보가 남을까?</h2>
+    <p class="guide">👉 오른쪽 유튜브에서 보고 싶은 영상을 <b>2개 이상</b> 누르고 좋아요도 눌러 보세요. 왼쪽 넷플릭스에서도 작품을 골라 보세요.</p>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>넷플릭스도 기록은 남긴다. 그래서 '기록이 남는다 = 나쁘다'가 아니라, '그 기록이 어디에 팔리느냐'를 보고 싶었다.</p></div>
+  <div class="split">
+    <div class="screen nf">
+      <div class="nfHeader"><span class="nfLogo">NETFLIX</span><span class="nfMenu">홈 · 시리즈 · 영화</span></div>
+      <p class="rowTitle">지금 뜨는 콘텐츠</p>
+      <div class="posterRow">
+        <button class="poster" data-title="은밀한 감사" data-genre="오피스 로맨스" style="background-image:url('images/nf_show1.jpg')"><span>은밀한 감사</span></button>
+        <button class="poster" data-title="최애의 사원" data-genre="로맨틱 코미디" style="background-image:url('images/nf_show2.jpg')"><span>최애의 사원</span></button>
+        <button class="poster" data-title="세이렌" data-genre="미스터리 스릴러" style="background-image:url('images/nf_show3.jpg')"><span>세이렌</span></button>
+      </div>
+      <div class="logBox nfLog"><p class="logTitle">시청 기록 (넷플릭스)</p><ul id="nfLog"><li class="empty">아직 기록이 없습니다</li></ul></div>
+    </div>
+    <div class="screen yt">
+      <div class="ytHeader">
+        <span class="burger">☰</span><span class="ytLogo"><i></i>YouTube<sup>KR</sup></span>
+        <form class="search searchLive" id="searchForm" autocomplete="off"><input id="searchInput" placeholder="직접 검색해 보세요 (예: 가을 코디)"><b>🔍</b><ul class="suggest hidden" id="suggest"></ul></form><span class="avatar">나</span>
+      </div>
+      <div class="chipsRow"><span class="c on">전체</span><span class="c">음악</span><span class="c">패션</span><span class="c">여행</span><span class="c">게임</span></div>
+      <div class="dwell" id="dwell">👁 이 화면에 머문 시간 <b id="dwellSec">0</b>초 · 마우스 이동 <b id="moveCnt">0</b>회 <small>(머문 시간도 '관심'의 신호가 됩니다)</small></div>
+      <div class="vGrid" id="vGrid">
+        <button class="vCard" data-cat="음악" data-title="가을밤 어쿠스틱 라이브"><img src="images/thumb_music.jpg" alt=""><span class="dur">12:04</span><b>가을밤 어쿠스틱 라이브 🎸</b><small>밤의 기타 · 조회수 48만회 · 3일 전</small></button>
+        <button class="vCard" data-cat="패션" data-title="가을 코디 룩북 10가지"><img src="images/thumb_fashion.jpg" alt=""><span class="dur">9:31</span><b>가을 코디 룩북 10가지 🍂</b><small>데일리룩 소이 · 조회수 21만회 · 1주 전</small></button>
+        <button class="vCard" data-cat="여행" data-title="그리스 산토리니 3박 4일"><img src="images/thumb_travel.jpg" alt=""><span class="dur">18:47</span><b>그리스 산토리니 3박 4일 ✈️</b><small>떠나는 여행 · 조회수 92만회 · 2주 전</small></button>
+        <button class="vCard" data-cat="게임" data-title="신작 RPG 첫 플레이"><img src="images/thumb_game.jpg" alt=""><span class="dur">25:10</span><b>신작 RPG 첫 플레이 🎮</b><small>게임하는 형 · 조회수 133만회 · 5일 전</small></button>
+      </div>
+      <button class="likeBig" id="likeBtn">👍 지금 본 영상에 좋아요</button>
+      <div class="logBox ytLog"><p class="logTitle">내 활동 기록 (유튜브)</p><ul id="ytLog"><li class="empty">아직 기록이 없습니다</li></ul></div>
+    </div>
+  </div>
+  <div class="facts reveal">
+    <div class="fact wide"><p class="num">👀</p><p><b>두 플랫폼 모두 기록을 남깁니다.</b> 무엇을 검색했는지, 어떤 영상을 얼마나 오래 봤는지, 무엇에 좋아요를 눌렀는지 같은 활동이 기록됩니다. 돈을 내는 넷플릭스도 '시청 기록'을 남겨요. 차이는 <b>이 기록을 어디에 쓰느냐</b>입니다.</p></div>
+    <div class="fact"><p class="num">🔍 ▶ 👍</p><p>검색어 · 시청 영상 · 시청 시간 · 좋아요 · 구독 채널<br>→ 내가 어떤 사람인지 보여주는 단서</p></div>
+    <p class="src">※ 위 기록은 체험 중 생긴 가상 기록이며 실제 계정 데이터가 아닙니다.</p>
+  </div>
+  <div class="bridge hidden" id="next3"><p>기록이 쌓였습니다. <b>이 기록은 어디에 쓰일까?</b></p><button class="nextBtn" data-next="4">다음 장면 ↓</button></div>
+</section>
+
+<!-- ================= SCENE 04 ================= -->
+<div class="marquee" data-for="scene4"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene4" data-label="04 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">04</p>
+    <h2>왜 나에게 이런 광고가 나올까?</h2>
+    <p class="guide">👉 양쪽 화면의 <b>'왜?'</b> 버튼을 눌러 보세요.</p>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>신기하게 맞는 광고가 뜰 때 '어떻게 알았지?' 하고 넘겼었다. 알고 보면 내가 다 말해 준 거였다.</p></div>
+  <div class="split">
+    <div class="screen nf">
+      <div class="nfHeader"><span class="nfLogo">NETFLIX</span></div>
+      <p class="rowTitle">회원님을 위한 추천</p>
+      <div class="recoCard" id="nfReco" style="background-image:url('images/nf_show4.jpg')"><span id="nfRecoTitle">회원님 취향 저격 콘텐츠</span></div>
+      <button class="whyNf" id="nfWhy">왜 이 작품이 추천됐을까?</button>
+      <div class="chain hidden" id="nfChain"></div>
+    </div>
+    <div class="screen yt">
+      <div class="ytHeader">
+        <span class="burger">☰</span><span class="ytLogo"><i></i>YouTube<sup>KR</sup></span>
+        <div class="search"><span>검색</span><b>🔍</b></div><span class="avatar">나</span>
+      </div>
+      <div class="adCard">
+        <img id="targetImg" src="images/ad_music.jpg" alt="">
+        <div class="adMeta"><span class="adBadge">스폰서</span><b id="targetTitle">맞춤 광고</b><small id="targetSub">가상 브랜드</small><button class="ytBtn small">자세히 알아보기</button></div>
+      </div>
+      <button class="whyYt" id="ytWhy">ⓘ 왜 이 광고가 나왔을까?</button>
+      <label class="switchRow"><span>맞춤 광고</span><input type="checkbox" id="persToggle" checked><i class="switch"></i><b id="persState">켜짐</b></label>
+      <p class="persMsg" id="persMsg">스위치를 꺼 보세요. 광고가 사라질까요?</p>
+      <div class="chain hidden" id="ytChain"></div>
+    </div>
+  </div>
+  <div class="facts reveal">
+    <div class="fact"><p class="num">692<small>억 원</small></p><p>개인정보위가 구글에 매긴 과징금 (2022)<br>메타 308억 원, 합계 약 1,000억 원</p></div>
+    <div class="fact"><p class="num">82<small>%+</small></p><p>다른 사이트·앱 활동정보 수집을 '허용'으로 둔 한국 구글 이용자 비율<br>(메타는 98% 이상)</p></div>
+    <div class="fact wide"><p class="num">⚠️</p><p>구글은 가입할 때 다른 사이트에서의 행태정보 수집 사실을 분명히 알리지 않았습니다. 설정 화면은 '옵션 더보기' 안에 가려 두고 기본값은 <b>'동의'</b>로 해 두었습니다. 이렇게 모은 정보는 관심사를 추정하고 <b>맞춤형 광고</b>를 보여주는 데 쓰였습니다.</p></div>
+    <p class="src">출처: 개인정보보호위원회 보도자료 「구글과 메타의 개인정보 불법 수집 제재」 (2022.9.14), 연합뉴스(2022.9.14)<br>※ 화면의 연결 과정은 원리를 설명하는 가상 시뮬레이션이며 실제 알고리즘이 아닙니다.</p>
+  </div>
+  <div class="bridge hidden" id="next4"><p>넷플릭스는 기록을 <b>추천</b>에, 유튜브는 <b>추천과 광고</b>에 씁니다.<br>그럼 <b>광고 없이 보는 방법</b>은 없을까?</p><button class="nextBtn" data-next="5">다음 장면 ↓</button></div>
+</section>
+
+<!-- ================= SCENE 05 ================= -->
+<div class="marquee" data-for="scene5"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene5" data-label="05 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">05</p>
+    <h2>돈을 내면 무엇이 달라질까?</h2>
+    <p class="guide">👉 양쪽 화면의 요금제 탭을 바꿔 보며 비교해 보세요.</p>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>넷플릭스에도 광고형 요금제가 생겼다. 돈을 내는 쪽과 광고를 보는 쪽의 경계가 점점 흐려지고 있다.</p></div>
+  <div class="split">
+    <div class="screen nf">
+      <div class="nfHeader"><span class="nfLogo">NETFLIX</span></div>
+      <div class="tabs nfTabs">
+        <button class="tab" data-side="nf" data-k="ad">광고형</button>
+        <button class="tab on" data-side="nf" data-k="std">스탠다드</button>
+        <button class="tab" data-side="nf" data-k="pre">프리미엄</button>
+      </div>
+      <table class="cmp" id="nfTable"></table>
+    </div>
+    <div class="screen yt">
+      <div class="ytHeader">
+        <span class="burger">☰</span><span class="ytLogo"><i></i>YouTube<sup>KR</sup></span>
+        <div class="search"><span>검색</span><b>🔍</b></div><span class="avatar">나</span>
+      </div>
+      <div class="tabs ytTabs">
+        <button class="tab on" data-side="yt" data-k="free">무료</button>
+        <button class="tab" data-side="yt" data-k="lite">프리미엄 라이트</button>
+        <button class="tab" data-side="yt" data-k="pre">프리미엄</button>
+      </div>
+      <table class="cmp" id="ytTable"></table>
+    </div>
+  </div>
+  <div class="facts reveal">
+    <div class="fact"><p class="num">7,000<small>원</small></p><p>넷플릭스 광고형 스탠다드<br>돈을 내는 플랫폼에도 광고가 들어왔습니다</p></div>
+    <div class="fact"><p class="num">14,900<small>원</small></p><p>유튜브 프리미엄 월 요금 (웹·안드로이드)<br>광고를 없애는 데 드는 값</p></div>
+    <div class="fact"><p class="num">21,900~31,900<small>원</small></p><p>유튜브 프리미엄 + 넷플릭스를 함께 쓸 때 한 달 비용</p></div>
+    <div class="fact wide"><p class="num">💡</p><p><b>'광고를 보느냐, 돈을 내느냐'</b>의 경계가 흐려지고 있습니다. 넷플릭스는 더 싼 광고형을 만들었고, 유튜브는 광고를 없애는 유료 요금제를 팝니다. 결국 우리는 <b>돈</b> 또는 <b>시간과 관심</b>으로 값을 치릅니다. 그리고 광고가 없는 요금제에서도 시청 기록은 남습니다.</p></div>
+    <p class="src">출처: 넷플릭스·YouTube 한국 요금 (2026년 12월 기준, nedanote 구독 요금 비교 / coreinsightkr 2026.9) · iOS 앱 결제는 가격이 다를 수 있음</p>
+  </div>
+  <div class="calc reveal">
+    <p class="payKicker">MY AD CALCULATOR</p>
+    <h3 class="payTitle">나는 광고에 <span>얼마나</span> 내고 있을까?</h3>
+    <p class="guide">👉 슬라이더를 움직여 내 시청 습관을 넣어 보세요.</p>
+    <div class="calcGrid">
+      <div class="sliders">
+        <label>하루 유튜브 시청 <b id="vHours">2</b>시간<input type="range" id="sHours" min="0.5" max="8" step="0.5" value="2"></label>
+        <label>1시간에 보는 영상 <b id="vVideos">6</b>개<input type="range" id="sVideos" min="1" max="20" step="1" value="6"></label>
+        <label>영상 1개당 광고 <b id="vAdSec">10</b>초<input type="range" id="sAdSec" min="0" max="30" step="5" value="10"></label>
+      </div>
+      <div class="calcOut">
+        <div><small>하루 광고 시간</small><b id="oDay">-</b></div>
+        <div><small>1년 광고 시간</small><b id="oYear">-</b></div>
+        <div class="hl"><small>광고 없애는 값 (프리미엄 1년)</small><b>178,800원</b></div>
+        <div><small>내 광고 1시간의 '값'</small><b id="oPer">-</b></div>
+        <div class="timeBar"><i id="oBar"></i></div>
+        <p id="oMsg"></p>
+      </div>
+    </div>
+    <p class="src">※ 직접 넣은 값으로 계산한 가상 결과이며, 실제 광고 노출량은 영상·계정마다 다릅니다. 프리미엄 14,900원 × 12개월 기준.</p>
+  </div>
+  <div class="bridge hidden" id="next5"><p>이제 이번 체험에서 <b>각자 무엇을 내고 봤는지</b> 확인해 볼까요?</p><button class="nextBtn" data-next="6">다음 장면 ↓</button></div>
+</section>
+
+<!-- ================= SCENE 06 ================= -->
+<div class="marquee" data-for="scene6"><div class="track"><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em><span>₩0 FREE</span><em>✦</em><span>AD 광고</span><em>✦</em><span>TIME 시간</span><em>✦</em><span>ATTENTION 관심</span><em>✦</em><span>DATA 데이터</span><em>✦</em><span>PAID?</span><em>✦</em></div></div>
+<section class="scene locked" id="scene6" data-label="06 / 06">
+  <div class="sceneHead">
+    <p class="bigNum">06</p>
+    <h2>무료는 정말 무료일까?</h2>
+    <p class="guide">영수증을 받기 전에, 0원 대신 무엇을 내고 있었는지 먼저 확인해 봅시다.</p>
+  </div>
+  <div class="payWrap">
+    <p class="payKicker">BEFORE THE RECEIPT</p>
+    <h3 class="payTitle">0원 대신 우리가 내는 <span>4가지</span></h3>
+    <p class="guide">👉 카드를 눌러 뒤집어 보세요. 다 뒤집으면 영수증을 받을 수 있어요.</p>
+    <div class="payGrid">
+      <button class="payCard" data-i="0"><div class="front"><span class="pIcon">⏱</span><b>시간</b><small>TIME</small></div>
+        <div class="back"><b>광고를 보는 시간</b><p>영상 하나 앞에 5~15초씩 붙는 광고도 하루, 한 달 단위로 모이면 꽤 긴 시간이 됩니다. 한국인은 유튜브를 한 달에 <em>1인당 약 41시간</em> 봅니다. 그중 광고가 차지하는 시간만큼 우리는 <em>시간으로 값을 냅니다.</em></p><small>계산: 월 사용시간 1,140억 분 ÷ 월 사용자 4,678만 명 (와이즈앱·리테일 2025)</small></div></button>
+      <button class="payCard" data-i="1"><div class="front"><span class="pIcon">👀</span><b>관심</b><small>ATTENTION</small></div>
+        <div class="back"><b>광고주가 사는 건 '내 눈길'</b><p>광고주는 영상이 아니라 <em>우리의 관심이 머무는 순간</em>에 돈을 냅니다. 그래서 플랫폼은 자동재생, 끝없는 추천, 쇼츠처럼 <em>더 오래 머물게 만드는 장치</em>를 만듭니다. 오래 볼수록 광고를 보여줄 기회도 늘어납니다. 이런 구조를 '관심 경제(Attention Economy)'라고 부릅니다.</p><small>유튜브 월 사용시간 1,140억 분, 앱 전체 1위</small></div></button>
+      <button class="payCard" data-i="2"><div class="front"><span class="pIcon">📊</span><b>데이터</b><small>DATA</small></div>
+        <div class="back"><b>나를 설명하는 기록</b><p>검색어, 본 영상, 시청 시간, 좋아요는 <em>'이 사람은 무엇에 관심이 있다'</em>는 추정으로 이어집니다. 광고주는 그 관심사를 가진 사람에게 광고를 보여 달라고 돈을 냅니다. 한국 구글 이용자의 <em>82% 이상</em>이 다른 사이트 활동정보 수집 '허용' 상태였습니다.</p><small>개인정보보호위원회 (2022.9.14)</small></div></button>
+      <button class="payCard" data-i="3"><div class="front"><span class="pIcon">🛒</span><b>숨은 돈</b><small>HIDDEN COST</small></div>
+        <div class="back"><b>돌고 돌아오는 광고비</b><p>2025년 한 해 광고주들이 유튜브에 낸 광고비는 <em>약 403억 달러</em>입니다. 기업에게 광고비는 비용이므로 <em>상품 가격에 포함될 수 있습니다.</em> 화면에서는 0원이지만, 광고를 보고 산 물건값 속에서 우리가 간접적으로 낼 수도 있습니다.</p><small>Alphabet Form 10-K 2025</small></div></button>
+    </div>
+    <blockquote class="quote">"돈을 내지 않는다면, 당신이 상품이다."<span>— 무료 플랫폼을 설명할 때 흔히 인용되는 말</span></blockquote>
+  </div>
+  <div class="receiptStart">
+    <button class="startBtn" id="receiptBtn" disabled>나의 이용 내역 확인하기 🧾</button>
+  </div>
+  <div class="memo"><span class="pin"></span><p class="memoLabel">제작자 노트</p><p>무료를 쓰지 말자는 게 아니다. 내가 무엇을 내고 있는지 알고 쓰자는 거다.</p></div>
+  <div class="split receipts hidden" id="receipts">
+    <div class="receipt nfR">
+      <p class="rLogo nfLogo">NETFLIX</p><p class="rSub">이용 내역서</p><hr>
+      <p><span>요금제</span><span id="rNfPlan">-</span></p>
+      <p><span>광고 시청</span><span id="rNfAd">0초</span></p>
+      <p><span>시청 기록</span><span id="rNfLog">0건</span></p>
+      <p><span>기록 활용</span><span>콘텐츠 추천</span></p><hr>
+      <p class="pay"><span>지불한 것</span><span>💳 돈</span></p>
+      <p class="total"><span>결제 금액</span><span id="rNfPrice">0원</span></p>
+      <p class="year">1년이면 <b id="rNfYear">0원</b></p>
+    </div>
+    <div class="receipt ytR">
+      <p class="rLogo ytLogo"><i></i>YouTube</p><p class="rSub">이용 내역서</p><hr>
+      <p><span>요금제</span><span>무료</span></p>
+      <p><span>광고 시청</span><span id="rYtAd">0초</span></p>
+      <p><span>활동 기록</span><span id="rYtLog">0건</span></p>
+      <p><span>추정된 관심사</span><span id="rYtCat">-</span></p>
+      <p><span>기록 활용</span><span>추천 + 맞춤 광고</span></p><hr>
+      <p class="pay"><span>지불한 것</span><span>⏱ 시간 · 👀 관심 · 📊 활동 정보</span></p>
+      <p class="total"><span>결제 금액</span><span>0원</span></p>
+      <p class="year">대신 광고주가 낸 돈: 2025년 <b>약 403억 달러</b></p>
+    </div>
+  </div>
+  <div class="ending hidden" id="ending">
+    <h3>"0원"은 비용이 없다는 뜻일까,<br>다른 방식으로 값을 치른다는 뜻일까?</h3>
+    <p>넷플릭스에서는 <b>돈</b>을 내고 봅니다. 유튜브에서는 <b>광고를 보는 시간</b>과 <b>내 활동 정보</b>가 서비스를 굴러가게 합니다.<br>무료를 쓰지 말자는 이야기가 아닙니다. <b>내가 무엇을 내고 있는지 알고 고르자</b>는 이야기입니다.</p>
+    <div class="tips">
+      <div>⚙️ 구글 계정 → 데이터 및 개인 정보 → <b>내 광고 센터</b>에서 맞춤 광고 설정 확인하기</div>
+      <div>🕘 <b>시청 기록·검색 기록</b>을 주기적으로 확인하고 필요하면 삭제하기</div>
+      <div>📄 가입할 때 '동의' 기본값을 그냥 넘기지 말고 <b>옵션 더보기</b> 열어 보기</div>
+    </div>
+    <p class="tiny">※ 영수증의 수치는 실제 데이터가 아니라 이번 체험 중 생긴 값입니다. 광고비 정산 금액으로 바꾼 값이 아니며, 광고 없는 요금제도 시청 기록은 남습니다.</p>
+    <button class="startBtn" id="restartBtn">처음부터 다시 체험하기 ↺</button>
+  </div>
+</section>
+
+<footer>
+  <p class="imgCredit">넷플릭스 화면 속 작품 이미지(「은밀한 감사」·「최애의 사원」·「세이렌」·「우주를 줄게」): 각 작품 공식 포스터 · 저작권은 각 권리자에게 있으며, 플랫폼 구조 비평을 위한 교육 목적 인용입니다.</p>
+  <p><b>참고 자료</b></p>
+  <p>와이즈앱·리테일 2025 앱 사용 조사(전자신문 2025.12.30) · Alphabet Inc. Form 10-K 2025 · Alphabet Q4 2025 Earnings Release · Tubefilter(2026.2.5) · 개인정보보호위원회 보도자료(2022.9.14) · 연합뉴스(2022.9.14) · 넷플릭스·유튜브 공식 요금(2026.12 기준)</p>
+  <p>이미지: AI 생성 이미지 · 수업용 인터랙티브 디자인 기말 과제</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
